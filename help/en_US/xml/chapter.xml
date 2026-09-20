@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<xmldoc>
+  <copyright>SAME AS NELSON SOFTWARE</copyright>
+  <language>en_US</language>
+  <module_name>mocking</module_name>
+  <chapter>Mock object framework</chapter>
+  <chapter_description>
+    <p
+    >The Mocking module provides the <b>nelson.mock</b> package for mock objects, behavior
+      configuration, interaction history, actions, constraints, and test qualifications.</p>
+    <p
+    >Use mocks to isolate code under test from its dependencies and to verify method calls,
+      property accesses, property assignments, and ordered interaction sequences.</p>
+  </chapter_description>
+</xmldoc>

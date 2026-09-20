@@ -1,0 +1,126 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<xmldoc>
+  <copyright>SAME AS NELSON SOFTWARE</copyright>
+  <language>fr_FR</language>
+  <keyword>nelson.mock</keyword>
+  <short_description>Framework de mocks pour les tests</short_description>
+  <syntax>
+    <syntax_item>testCase = nelson.mock.TestCase.forInteractiveUse()</syntax_item>
+    <syntax_item>[mock, behavior] = testCase.createMock(Name, Value)</syntax_item>
+    <syntax_item>[mock, behavior] = testCase.createMock(superclass, Name, Value)</syntax_item>
+    <syntax_item>testCase.assignOutputsWhen(behavior.method(args), outputs)</syntax_item>
+    <syntax_item>testCase.throwExceptionWhen(behavior.method(args), message)</syntax_item>
+    <syntax_item>testCase.storeValueWhen(set(behavior.Property))</syntax_item>
+    <syntax_item>testCase.returnStoredValueWhen(get(behavior.Property))</syntax_item>
+    <syntax_item>history = testCase.getMockHistory(mock)</syntax_item>
+    <syntax_item>testCase.clearMockHistory(mock)</syntax_item>
+    <syntax_item>testCase.verifyCalled(behavior.method(args))</syntax_item>
+    <syntax_item>testCase.verifyCalled(nelson.mock.withExactInputs(behavior.method()))</syntax_item>
+    <syntax_item>testCase.verifyNotCalled(behavior.method(args))</syntax_item>
+    <syntax_item>testCase.verifySet(set(behavior.Property), constraint)</syntax_item>
+    <syntax_item>testCase.verifyAccessed(get(behavior.Property), constraint)</syntax_item>
+    <syntax_item>behavior = nelson.mock.withAnyInputs(behavior)</syntax_item>
+    <syntax_item>behavior = nelson.mock.withExactInputs(behavior)</syntax_item>
+    <syntax_item>behavior = nelson.mock.withNargout(n, behavior)</syntax_item>
+    <syntax_item>nelson.mock.when(behavior, action)</syntax_item>
+    <syntax_item>action = nelson.mock.actions.AssignOutputs(outputs)</syntax_item>
+    <syntax_item>action = nelson.mock.actions.ThrowException(message)</syntax_item>
+    <syntax_item>action = nelson.mock.actions.Invoke(functionHandle)</syntax_item>
+    <syntax_item>action = nelson.mock.actions.DoNothing()</syntax_item>
+    <syntax_item>action = nelson.mock.actions.StoreValue()</syntax_item>
+    <syntax_item>action = nelson.mock.actions.ReturnStoredValue()</syntax_item>
+    <syntax_item>action = action.repeat(count)</syntax_item>
+    <syntax_item>action = action.then(nextAction)</syntax_item>
+    <syntax_item>constraint = nelson.mock.constraints.WasCalled(Name, Value)</syntax_item>
+    <syntax_item>constraint = nelson.mock.constraints.WasSet(Name, Value)</syntax_item>
+    <syntax_item>constraint = nelson.mock.constraints.WasAccessed(Name, Value)</syntax_item>
+    <syntax_item>constraint = nelson.mock.constraints.Occurred(Name, Value)</syntax_item>
+  </syntax>
+  <param_input>
+    <param_input_item>
+      <param_name>superclass</param_name>
+      <param_description>nom de classe utilise comme superclasse du mock genere.</param_description>
+    </param_input_item>
+    <param_input_item>
+      <param_name>Name, Value</param_name>
+      <param_description>options de creation du mock.</param_description>
+    </param_input_item>
+    <param_input_item>
+      <param_name>behavior</param_name>
+      <param_description>objet behavior retourne par <b>createMock</b>.</param_description>
+    </param_input_item>
+  </param_input>
+  <param_output>
+    <param_output_item>
+      <param_name>mock</param_name>
+      <param_description>objet mock genere.</param_description>
+    </param_output_item>
+    <param_output_item>
+      <param_name>behavior</param_name>
+      <param_description>objet behavior utilise pour configurer et verifier les interactions.</param_description>
+    </param_output_item>
+    <param_output_item>
+      <param_name>history</param_name>
+      <param_description>tableau d&apos;objets <b>nelson.mock.InteractionHistory</b>.</param_description>
+    </param_output_item>
+  </param_output>
+  <description>
+    <p><b>nelson.mock</b> fournit des objets mock pour les tests. Un mock enregistre les appels de methodes,
+      les lectures de proprietes et les affectations de proprietes. L&apos;objet behavior configure les actions
+      attendues et les qualifications.</p>
+    <p><b>createMock</b> accepte <b>AddedMethods</b>, <b>AddedProperties</b>, <b>AddedEvents</b>,
+      <b>DefaultPropertyValues</b>, <b>MockedMethods</b>, <b>Strict</b> et <b>ConstructorInputs</b>.</p>
+    <p><b>AddedMethods</b>, <b>AddedProperties</b>, <b>AddedEvents</b> et <b>MockedMethods</b> sont
+      des tableaux de chaines ou des tableaux cellulaires de caracteres. <b>Strict</b> est un scalaire
+      logique. <b>ConstructorInputs</b> est un tableau cellulaire.</p>
+    <p>Les nouvelles regles de behavior sont testees avant les anciennes. Une regle exacte peut donc
+      remplacer une regle generique configuree avec <b>withAnyInputs</b>.</p>
+    <p>Les behaviors de methode sans entree sont ambigus par defaut. Utilisez <b>withExactInputs</b>
+      pour la signature sans entree ou <b>withAnyInputs</b> pour toutes les signatures d&apos;entree.</p>
+    <p>Les mocks stricts echouent sur les appels de methodes, lectures de proprietes ou affectations de
+      proprietes non configures. Les mocks non stricts retournent des sorties vides pour les methodes non
+      configurees et des proprietes vides sauf si une valeur par defaut ou stockee existe.</p>
+    <p>Les actions sont <b>nelson.mock.actions.AssignOutputs</b>, <b>ThrowException</b>, <b>Invoke</b>,
+      <b>DoNothing</b>, <b>StoreValue</b> et <b>ReturnStoredValue</b>. <b>repeat</b> et <b>then</b>
+      sont des methodes d&apos;action.</p>
+    <p>Les contraintes sont <b>nelson.mock.constraints.WasCalled</b>, <b>WasSet</b>, <b>WasAccessed</b>
+      et <b>Occurred</b>.</p>
+    <p><b>WasCalled</b> et <b>WasAccessed</b> prennent en charge <b>WithCount</b>. <b>WasSet</b>
+      prend en charge <b>ToValue</b> et <b>WithCount</b>. <b>Occurred</b> prend en charge
+      <b>RespectingOrder</b>.</p>
+    <p>Les familles de qualifications <b>verify</b>, <b>assert</b>, <b>assume</b> et
+      <b>fatalAssert</b> sont disponibles pour les interactions appelees, non appelees, affectees,
+      non affectees, lues et non lues.</p>
+  </description>
+  <examples>
+    <example_item>
+      <example_item_type>nelson</example_item_type>
+      <example_item_description />
+      <example_item_data><![CDATA[
+tc = nelson.mock.TestCase.forInteractiveUse();
+[mock, behavior] = tc.createMock('AddedMethods', {'findUser'}, 'AddedProperties', {'Name'});
+tc.assignOutputsWhen(nelson.mock.withAnyInputs(behavior.findUser()), 'Unknown');
+tc.assignOutputsWhen(behavior.findUser(1701), 'Jim');
+mock.findUser(1)
+mock.findUser(1701)
+mock.Name = 'Ada';
+tc.verifyCalled(behavior.findUser(1701));
+history = tc.getMockHistory(mock);
+]]></example_item_data>
+    </example_item>
+  </examples>
+  <see_also>
+    <see_also_item>
+      <link linkend="${tests_manager}nelson_unittest">nelson.unittest</link>
+    </see_also_item>
+    <see_also_item><link linkend="${mocking}nelson_mock_tutorial">Creer et utiliser des objets mock</link></see_also_item>
+    <see_also_item><link linkend="${mocking}nelson.mock.TestCase">nelson.mock.TestCase</link></see_also_item>
+    <see_also_item><link linkend="${mocking}nelson.mock.InteractionHistory">nelson.mock.InteractionHistory</link></see_also_item>
+    <see_also_item><link linkend="${mocking}nelson.mock.MethodCallBehavior">nelson.mock.MethodCallBehavior</link></see_also_item>
+    <see_also_item><link linkend="${mocking}nelson.mock.PropertyBehavior">nelson.mock.PropertyBehavior</link></see_also_item>
+    <see_also_item><link linkend="${mocking}nelson.mock.actions.AssignOutputs">nelson.mock.actions.AssignOutputs</link></see_also_item>
+    <see_also_item><link linkend="${mocking}nelson.mock.actions.ThrowException">nelson.mock.actions.ThrowException</link></see_also_item>
+    <see_also_item><link linkend="${mocking}nelson.mock.constraints.WasCalled">nelson.mock.constraints.WasCalled</link></see_also_item>
+    <see_also_item><link linkend="${mocking}nelson.mock.constraints.WasSet">nelson.mock.constraints.WasSet</link></see_also_item>
+  </see_also>
+</xmldoc>

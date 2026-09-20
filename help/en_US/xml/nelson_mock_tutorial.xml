@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<xmldoc>
+  <copyright>SAME AS NELSON SOFTWARE</copyright>
+  <language>en_US</language>
+  <keyword>Create and use mock objects</keyword>
+  <short_description>Create a mock object, define its behavior, exercise it, and verify interactions.</short_description>
+  <description>
+    <p>This tutorial shows the usual mock workflow: create a mock object, configure method and property
+      behavior, call the mock from code under test, then verify that the expected interactions occurred.</p>
+    <p>A mock object replaces a dependency during a test. It can return predictable values, store property
+      assignments, throw configured exceptions, and record every method call or property access.</p>
+  </description>
+  <examples>
+    <example_item>
+      <example_item_type>nelson</example_item_type>
+      <example_item_description>Complete mock workflow.</example_item_description>
+      <example_item_data><![CDATA[
+tc = nelson.mock.TestCase.forInteractiveUse();
+
+[mock, behavior] = tc.createMock('AddedMethods', {'findUser', 'ping'}, ...
+  'AddedProperties', {'Name', 'Balance'}, ...
+  'DefaultPropertyValues', struct('Balance', 42));
+
+tc.assignOutputsWhen(nelson.mock.withAnyInputs(behavior.findUser()), 'Unknown');
+tc.assignOutputsWhen(behavior.findUser(1701), 'Jim');
+
+nameForMissingUser = mock.findUser(1);
+nameForKnownUser = mock.findUser(1701);
+
+tc.storeValueWhen(set(behavior.Name));
+tc.returnStoredValueWhen(get(behavior.Name));
+mock.Name = 'Ada';
+currentName = mock.Name;
+
+mock.ping();
+history = tc.getMockHistory(mock);
+
+tc.verifyCalled(behavior.findUser(1701));
+tc.verifyCalled(nelson.mock.withExactInputs(behavior.ping()));
+tc.verifySet(set(behavior.Name), nelson.mock.constraints.WasSet('ToValue', 'Ada'));
+tc.verifyAccessed(get(behavior.Name), nelson.mock.constraints.WasAccessed('WithCount', 1));
+
+assert_isequal(nameForMissingUser, 'Unknown');
+assert_isequal(nameForKnownUser, 'Jim');
+assert_isequal(currentName, 'Ada');
+assert_istrue(length(history) >= 5);
+]]></example_item_data>
+    </example_item>
+  </examples>
+  <see_also>
+    <see_also_item><link linkend="${mocking}nelson_mock">nelson.mock</link></see_also_item>
+    <see_also_item><link linkend="${mocking}nelson.mock.TestCase">nelson.mock.TestCase</link></see_also_item>
+    <see_also_item><link linkend="${mocking}nelson.mock.when">nelson.mock.when</link></see_also_item>
+    <see_also_item><link linkend="${mocking}nelson.mock.InteractionHistory">nelson.mock.InteractionHistory</link></see_also_item>
+  </see_also>
+</xmldoc>

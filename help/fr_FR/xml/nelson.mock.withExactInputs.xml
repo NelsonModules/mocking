@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<xmldoc>
+  <copyright>SAME AS NELSON SOFTWARE</copyright>
+  <language>fr_FR</language>
+  <keyword>nelson.mock.withExactInputs</keyword>
+  <short_description>Faire correspondre un behavior de methode a des entrees exactes.</short_description>
+  <syntax>
+    <syntax_item>behavior = nelson.mock.withExactInputs(behavior)</syntax_item>
+    <syntax_item>behavior = behavior.withExactInputs()</syntax_item>
+  </syntax>
+  <description>
+    <p><b>withExactInputs</b> modifie un behavior de methode pour accepter les memes valeurs
+      d&apos;arguments que la specification du behavior.</p>
+  </description>
+  <see_also>
+    <see_also_item><link linkend="${mocking}nelson.mock.withAnyInputs">nelson.mock.withAnyInputs</link></see_also_item>
+    <see_also_item><link linkend="${mocking}nelson.mock.MethodCallBehavior">nelson.mock.MethodCallBehavior</link></see_also_item>
+  </see_also>
+</xmldoc>

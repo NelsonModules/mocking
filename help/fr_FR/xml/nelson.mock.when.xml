@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<xmldoc>
+  <copyright>SAME AS NELSON SOFTWARE</copyright>
+  <language>fr_FR</language>
+  <keyword>nelson.mock.when</keyword>
+  <short_description>Appliquer une action a un behavior mock.</short_description>
+  <syntax>
+    <syntax_item>nelson.mock.when(behavior, action)</syntax_item>
+    <syntax_item>behavior.when(action)</syntax_item>
+  </syntax>
+  <description>
+    <p><b>when</b> attache une action a un behavior de methode, de lecture de propriete ou
+      d&apos;affectation de propriete.</p>
+  </description>
+  <see_also>
+    <see_also_item><link linkend="${mocking}nelson.mock.actions.AssignOutputs">nelson.mock.actions.AssignOutputs</link></see_also_item>
+    <see_also_item><link linkend="${mocking}nelson.mock.actions.ThrowException">nelson.mock.actions.ThrowException</link></see_also_item>
+  </see_also>
+</xmldoc>

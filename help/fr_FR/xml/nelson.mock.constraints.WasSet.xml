@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<xmldoc>
+  <copyright>SAME AS NELSON SOFTWARE</copyright>
+  <language>fr_FR</language>
+  <keyword>nelson.mock.constraints.WasSet</keyword>
+  <short_description>Contrainte verifiant une affectation de propriete de mock.</short_description>
+  <syntax>
+    <syntax_item>constraint = nelson.mock.constraints.WasSet()</syntax_item>
+    <syntax_item>constraint = nelson.mock.constraints.WasSet('ToValue', value)</syntax_item>
+    <syntax_item>constraint = nelson.mock.constraints.WasSet('WithCount', count)</syntax_item>
+  </syntax>
+  <description>
+    <p><b>WasSet</b> verifie qu&apos;une propriete de mock a ete affectee. <b>ToValue</b> impose
+      la valeur affectee et <b>WithCount</b> impose le nombre d&apos;affectations.</p>
+  </description>
+  <see_also>
+    <see_also_item><link linkend="${mocking}nelson.mock.PropertySetBehavior">nelson.mock.PropertySetBehavior</link></see_also_item>
+  </see_also>
+</xmldoc>

@@ -1,0 +1,19 @@
+{
+  "module": "mocking",
+  "title": "mocking",
+  "version": "1.0.0",
+  "author": "Allan CORNET",
+  "summary": "mocking module for Nelson.",
+  "description": "Mocking framework for Nelson unit tests (the nelson.mock package).",
+  "license": "LGPL-3.0-or-later",
+  "builtin": false,
+  "platforms": [
+    "all"
+  ],
+  "nelson": ">=2.0.0",
+  "dependencies": {},
+  "keywords": [
+    "nelson",
+    "mocking"
+  ]
+}

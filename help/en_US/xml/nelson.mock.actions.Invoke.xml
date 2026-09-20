@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<xmldoc>
+  <copyright>SAME AS NELSON SOFTWARE</copyright>
+  <language>en_US</language>
+  <keyword>nelson.mock.actions.Invoke</keyword>
+  <short_description>Invoke a function handle for a mock interaction.</short_description>
+  <syntax>
+    <syntax_item>action = nelson.mock.actions.Invoke(functionHandle)</syntax_item>
+  </syntax>
+  <description>
+    <p><b>Invoke</b> calls the supplied function handle when the configured method behavior occurs. The
+      mock call inputs are forwarded to the function handle.</p>
+  </description>
+  <see_also>
+    <see_also_item><link linkend="${mocking}nelson.mock.when">nelson.mock.when</link></see_also_item>
+  </see_also>
+</xmldoc>

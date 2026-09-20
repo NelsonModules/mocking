@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<xmldoc>
+  <copyright>SAME AS NELSON SOFTWARE</copyright>
+  <language>fr_FR</language>
+  <keyword>nelson.mock.PropertyBehavior</keyword>
+  <short_description>Objet behavior pour une propriete mock.</short_description>
+  <syntax>
+    <syntax_item>behavior = behaviorObject.Property</syntax_item>
+    <syntax_item>getBehavior = get(behavior)</syntax_item>
+    <syntax_item>setBehavior = set(behavior)</syntax_item>
+  </syntax>
+  <description>
+    <p><b>nelson.mock.PropertyBehavior</b> represente une propriete mock et cree les behaviors de lecture
+      ou d&apos;affectation avec <b>get</b> et <b>set</b>.</p>
+  </description>
+  <see_also>
+    <see_also_item><link linkend="${mocking}nelson.mock.PropertyGetBehavior">nelson.mock.PropertyGetBehavior</link></see_also_item>
+    <see_also_item><link linkend="${mocking}nelson.mock.PropertySetBehavior">nelson.mock.PropertySetBehavior</link></see_also_item>
+  </see_also>
+</xmldoc>

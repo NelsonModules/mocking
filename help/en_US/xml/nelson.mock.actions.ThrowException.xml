@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<xmldoc>
+  <copyright>SAME AS NELSON SOFTWARE</copyright>
+  <language>en_US</language>
+  <keyword>nelson.mock.actions.ThrowException</keyword>
+  <short_description>Throw an error for a mock interaction.</short_description>
+  <syntax>
+    <syntax_item>action = nelson.mock.actions.ThrowException(message)</syntax_item>
+    <syntax_item>testCase.throwExceptionWhen(behavior, message)</syntax_item>
+  </syntax>
+  <description>
+    <p><b>ThrowException</b> raises an error when the configured method, property get, or property set
+      behavior occurs.</p>
+  </description>
+  <see_also>
+    <see_also_item><link linkend="${mocking}nelson.mock.when">nelson.mock.when</link></see_also_item>
+  </see_also>
+</xmldoc>

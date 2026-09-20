@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<xmldoc>
+  <copyright>SAME AS NELSON SOFTWARE</copyright>
+  <language>en_US</language>
+  <keyword>nelson.mock.constraints.WasAccessed</keyword>
+  <short_description>Constraint for mock property get interactions.</short_description>
+  <syntax>
+    <syntax_item>constraint = nelson.mock.constraints.WasAccessed()</syntax_item>
+    <syntax_item>constraint = nelson.mock.constraints.WasAccessed('WithCount', n)</syntax_item>
+  </syntax>
+  <description>
+    <p><b>WasAccessed</b> qualifies that a mock property was read. Use <b>WithCount</b> to require an exact
+      access count.</p>
+  </description>
+  <see_also>
+    <see_also_item><link linkend="${mocking}nelson.mock.PropertyGetBehavior">nelson.mock.PropertyGetBehavior</link></see_also_item>
+  </see_also>
+</xmldoc>

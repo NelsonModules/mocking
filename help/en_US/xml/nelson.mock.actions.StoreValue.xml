@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<xmldoc>
+  <copyright>SAME AS NELSON SOFTWARE</copyright>
+  <language>en_US</language>
+  <keyword>nelson.mock.actions.StoreValue</keyword>
+  <short_description>Store assigned values for a mock property.</short_description>
+  <syntax>
+    <syntax_item>action = nelson.mock.actions.StoreValue()</syntax_item>
+    <syntax_item>testCase.storeValueWhen(setBehavior)</syntax_item>
+  </syntax>
+  <description>
+    <p><b>StoreValue</b> stores the value assigned to a mock property so a later get behavior can return it.</p>
+  </description>
+  <see_also>
+    <see_also_item><link linkend="${mocking}nelson.mock.actions.ReturnStoredValue">nelson.mock.actions.ReturnStoredValue</link></see_also_item>
+  </see_also>
+</xmldoc>

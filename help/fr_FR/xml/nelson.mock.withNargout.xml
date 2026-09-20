@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<xmldoc>
+  <copyright>SAME AS NELSON SOFTWARE</copyright>
+  <language>fr_FR</language>
+  <keyword>nelson.mock.withNargout</keyword>
+  <short_description>Faire correspondre un behavior au nombre de sorties demande.</short_description>
+  <syntax>
+    <syntax_item>behavior = nelson.mock.withNargout(n, behavior)</syntax_item>
+    <syntax_item>behavior = behavior.withNargout(n)</syntax_item>
+  </syntax>
+  <description>
+    <p><b>withNargout</b> modifie un behavior de methode pour accepter les appels demandant <b>n</b>
+      sorties.</p>
+  </description>
+  <see_also>
+    <see_also_item><link linkend="${mocking}nelson.mock.MethodCallBehavior">nelson.mock.MethodCallBehavior</link></see_also_item>
+  </see_also>
+</xmldoc>

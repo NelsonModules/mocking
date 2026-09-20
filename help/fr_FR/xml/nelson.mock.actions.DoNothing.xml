@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<xmldoc>
+  <copyright>SAME AS NELSON SOFTWARE</copyright>
+  <language>fr_FR</language>
+  <keyword>nelson.mock.actions.DoNothing</keyword>
+  <short_description>Ne fait rien quand une interaction de mock se produit.</short_description>
+  <syntax>
+    <syntax_item>action = nelson.mock.actions.DoNothing()</syntax_item>
+    <syntax_item>action = action.repeat(count)</syntax_item>
+    <syntax_item>action = action.then(nextAction)</syntax_item>
+  </syntax>
+  <description>
+    <p><b>DoNothing</b> configure une interaction de mock qui ne modifie aucun etat et ne produit
+      aucune sortie.</p>
+  </description>
+  <see_also>
+    <see_also_item><link linkend="${mocking}nelson.mock.when">nelson.mock.when</link></see_also_item>
+  </see_also>
+</xmldoc>

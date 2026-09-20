@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<xmldoc>
+  <copyright>SAME AS NELSON SOFTWARE</copyright>
+  <language>en_US</language>
+  <keyword>nelson.mock.constraints.WasCalled</keyword>
+  <short_description>Constraint for mock method call interactions.</short_description>
+  <syntax>
+    <syntax_item>constraint = nelson.mock.constraints.WasCalled()</syntax_item>
+    <syntax_item>constraint = nelson.mock.constraints.WasCalled('WithCount', n)</syntax_item>
+  </syntax>
+  <description>
+    <p><b>WasCalled</b> qualifies that a mock method was called. Use <b>WithCount</b> to require an exact
+      call count.</p>
+  </description>
+  <see_also>
+    <see_also_item><link linkend="${mocking}nelson.mock.MethodCallBehavior">nelson.mock.MethodCallBehavior</link></see_also_item>
+  </see_also>
+</xmldoc>

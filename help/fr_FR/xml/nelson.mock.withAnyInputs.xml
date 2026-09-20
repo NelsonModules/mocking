@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<xmldoc>
+  <copyright>SAME AS NELSON SOFTWARE</copyright>
+  <language>fr_FR</language>
+  <keyword>nelson.mock.withAnyInputs</keyword>
+  <short_description>Faire correspondre un behavior de methode a n&apos;importe quelles entrees.</short_description>
+  <syntax>
+    <syntax_item>behavior = nelson.mock.withAnyInputs(behavior)</syntax_item>
+    <syntax_item>behavior = behavior.withAnyInputs()</syntax_item>
+  </syntax>
+  <description>
+    <p><b>withAnyInputs</b> modifie un behavior de methode pour accepter tout nombre et toute valeur
+      d&apos;arguments d&apos;entree.</p>
+  </description>
+  <see_also>
+    <see_also_item><link linkend="${mocking}nelson.mock.withExactInputs">nelson.mock.withExactInputs</link></see_also_item>
+    <see_also_item><link linkend="${mocking}nelson.mock.MethodCallBehavior">nelson.mock.MethodCallBehavior</link></see_also_item>
+  </see_also>
+</xmldoc>

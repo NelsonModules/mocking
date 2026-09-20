@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<xmldoc>
+  <copyright>SAME AS NELSON SOFTWARE</copyright>
+  <language>fr_FR</language>
+  <keyword>nelson.mock.actions.ReturnStoredValue</keyword>
+  <short_description>Retourne la valeur stockee d&apos;une propriete de mock.</short_description>
+  <syntax>
+    <syntax_item>action = nelson.mock.actions.ReturnStoredValue()</syntax_item>
+    <syntax_item>action = action.repeat(count)</syntax_item>
+    <syntax_item>action = action.then(nextAction)</syntax_item>
+  </syntax>
+  <description>
+    <p><b>ReturnStoredValue</b> configure une lecture de propriete pour retourner la derniere valeur
+      stockee par une action <b>StoreValue</b> compatible.</p>
+  </description>
+  <see_also>
+    <see_also_item><link linkend="${mocking}nelson.mock.actions.StoreValue">nelson.mock.actions.StoreValue</link></see_also_item>
+  </see_also>
+</xmldoc>

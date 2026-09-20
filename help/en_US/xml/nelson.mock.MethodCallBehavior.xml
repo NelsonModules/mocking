@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<xmldoc>
+  <copyright>SAME AS NELSON SOFTWARE</copyright>
+  <language>en_US</language>
+  <keyword>nelson.mock.MethodCallBehavior</keyword>
+  <short_description>Behavior object for mock method calls.</short_description>
+  <syntax>
+    <syntax_item>behavior = behaviorObject.method(args)</syntax_item>
+    <syntax_item>behavior = nelson.mock.withAnyInputs(behavior)</syntax_item>
+    <syntax_item>behavior = nelson.mock.withExactInputs(behavior)</syntax_item>
+    <syntax_item>behavior = nelson.mock.withNargout(n, behavior)</syntax_item>
+    <syntax_item>behavior.when(action)</syntax_item>
+  </syntax>
+  <description>
+    <p><b>nelson.mock.MethodCallBehavior</b> specifies a mock method call. Use it to configure actions and
+      to qualify calls recorded by the mock object.</p>
+    <p>A method behavior without an explicit input matcher is ambiguous. Use <b>withExactInputs</b> for the
+      recorded argument list or <b>withAnyInputs</b> for all argument lists.</p>
+  </description>
+  <see_also>
+    <see_also_item><link linkend="${mocking}nelson.mock.withExactInputs">nelson.mock.withExactInputs</link></see_also_item>
+    <see_also_item><link linkend="${mocking}nelson.mock.when">nelson.mock.when</link></see_also_item>
+  </see_also>
+</xmldoc>

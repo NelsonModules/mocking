@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<xmldoc>
+  <copyright>SAME AS NELSON SOFTWARE</copyright>
+  <language>fr_FR</language>
+  <keyword>nelson.mock.PropertyGetBehavior</keyword>
+  <short_description>Objet behavior pour la lecture d&apos;une propriete mock.</short_description>
+  <syntax>
+    <syntax_item>getBehavior = get(behaviorObject.Property)</syntax_item>
+    <syntax_item>testCase.returnStoredValueWhen(getBehavior)</syntax_item>
+    <syntax_item>testCase.verifyAccessed(getBehavior, constraint)</syntax_item>
+  </syntax>
+  <description>
+    <p><b>nelson.mock.PropertyGetBehavior</b> configure ou qualifie les interactions de lecture de
+      propriete.</p>
+  </description>
+  <see_also>
+    <see_also_item><link linkend="${mocking}nelson.mock.actions.ReturnStoredValue">nelson.mock.actions.ReturnStoredValue</link></see_also_item>
+    <see_also_item><link linkend="${mocking}nelson.mock.constraints.WasAccessed">nelson.mock.constraints.WasAccessed</link></see_also_item>
+  </see_also>
+</xmldoc>

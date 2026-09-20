@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<xmldoc>
+  <copyright>SAME AS NELSON SOFTWARE</copyright>
+  <language>en_US</language>
+  <keyword>nelson.mock.TestCase</keyword>
+  <short_description>Test case class with mock creation and qualification methods.</short_description>
+  <syntax>
+    <syntax_item>testCase = nelson.mock.TestCase.forInteractiveUse()</syntax_item>
+    <syntax_item>[mock, behavior] = testCase.createMock(Name, Value)</syntax_item>
+    <syntax_item>[mock, behavior] = testCase.createMock(superclass, Name, Value)</syntax_item>
+    <syntax_item>testCase.assignOutputsWhen(behavior, outputs)</syntax_item>
+    <syntax_item>testCase.throwExceptionWhen(behavior, message)</syntax_item>
+    <syntax_item>testCase.storeValueWhen(setBehavior)</syntax_item>
+    <syntax_item>testCase.returnStoredValueWhen(getBehavior)</syntax_item>
+    <syntax_item>history = testCase.getMockHistory(mock)</syntax_item>
+    <syntax_item>testCase.clearMockHistory(mock)</syntax_item>
+  </syntax>
+  <description>
+    <p><b>nelson.mock.TestCase</b> creates mock objects and behavior objects, configures behavior actions,
+      retrieves interaction history, and qualifies interactions.</p>
+    <p><b>createMock</b> supports <b>AddedMethods</b>, <b>AddedProperties</b>, <b>AddedEvents</b>,
+      <b>DefaultPropertyValues</b>, <b>MockedMethods</b>, <b>Strict</b>, and <b>ConstructorInputs</b>.</p>
+  </description>
+  <examples>
+    <example_item>
+      <example_item_type>nelson</example_item_type>
+      <example_item_description />
+      <example_item_data><![CDATA[
+tc = nelson.mock.TestCase.forInteractiveUse();
+[mock, behavior] = tc.createMock('AddedMethods', {'value'});
+tc.assignOutputsWhen(nelson.mock.withExactInputs(behavior.value()), 42);
+mock.value()
+tc.verifyCalled(nelson.mock.withExactInputs(behavior.value()));
+]]></example_item_data>
+    </example_item>
+  </examples>
+  <see_also>
+    <see_also_item><link linkend="${mocking}nelson_mock_tutorial">Create and use mock objects</link></see_also_item>
+    <see_also_item><link linkend="${mocking}nelson_mock">nelson.mock</link></see_also_item>
+    <see_also_item><link linkend="${mocking}nelson.mock.InteractionHistory">nelson.mock.InteractionHistory</link></see_also_item>
+  </see_also>
+</xmldoc>

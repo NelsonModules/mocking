@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<xmldoc>
+  <copyright>SAME AS NELSON SOFTWARE</copyright>
+  <language>en_US</language>
+  <keyword>nelson.mock.InteractiveTestCase</keyword>
+  <short_description>Interactive mock test case returned by forInteractiveUse.</short_description>
+  <syntax>
+    <syntax_item>testCase = nelson.mock.TestCase.forInteractiveUse()</syntax_item>
+  </syntax>
+  <description>
+    <p><b>nelson.mock.InteractiveTestCase</b> is the concrete test case object used for interactive mock
+      creation and qualification workflows. It inherits the public methods of <b>nelson.mock.TestCase</b>.</p>
+  </description>
+  <see_also>
+    <see_also_item><link linkend="${mocking}nelson.mock.TestCase">nelson.mock.TestCase</link></see_also_item>
+    <see_also_item><link linkend="${mocking}nelson_mock">nelson.mock</link></see_also_item>
+  </see_also>
+</xmldoc>

@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<xmldoc>
+  <copyright>SAME AS NELSON SOFTWARE</copyright>
+  <language>fr_FR</language>
+  <keyword>nelson.mock.actions.Invoke</keyword>
+  <short_description>Appelle un function handle pour une interaction de mock.</short_description>
+  <syntax>
+    <syntax_item>action = nelson.mock.actions.Invoke(functionHandle)</syntax_item>
+    <syntax_item>action = action.repeat(count)</syntax_item>
+    <syntax_item>action = action.then(nextAction)</syntax_item>
+  </syntax>
+  <description>
+    <p><b>Invoke</b> appelle le function handle fourni quand le behavior configure se produit.
+      Les sorties du function handle deviennent les sorties de l&apos;interaction.</p>
+  </description>
+  <see_also>
+    <see_also_item><link linkend="${mocking}nelson.mock.when">nelson.mock.when</link></see_also_item>
+  </see_also>
+</xmldoc>

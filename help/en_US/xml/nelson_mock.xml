@@ -1,0 +1,123 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<xmldoc>
+  <copyright>SAME AS NELSON SOFTWARE</copyright>
+  <language>en_US</language>
+  <keyword>nelson.mock</keyword>
+  <short_description>Mock object framework for tests</short_description>
+  <syntax>
+    <syntax_item>testCase = nelson.mock.TestCase.forInteractiveUse()</syntax_item>
+    <syntax_item>[mock, behavior] = testCase.createMock(Name, Value)</syntax_item>
+    <syntax_item>[mock, behavior] = testCase.createMock(superclass, Name, Value)</syntax_item>
+    <syntax_item>testCase.assignOutputsWhen(behavior.method(args), outputs)</syntax_item>
+    <syntax_item>testCase.throwExceptionWhen(behavior.method(args), message)</syntax_item>
+    <syntax_item>testCase.storeValueWhen(set(behavior.Property))</syntax_item>
+    <syntax_item>testCase.returnStoredValueWhen(get(behavior.Property))</syntax_item>
+    <syntax_item>history = testCase.getMockHistory(mock)</syntax_item>
+    <syntax_item>testCase.clearMockHistory(mock)</syntax_item>
+    <syntax_item>testCase.verifyCalled(behavior.method(args))</syntax_item>
+    <syntax_item>testCase.verifyCalled(nelson.mock.withExactInputs(behavior.method()))</syntax_item>
+    <syntax_item>testCase.verifyNotCalled(behavior.method(args))</syntax_item>
+    <syntax_item>testCase.verifySet(set(behavior.Property), constraint)</syntax_item>
+    <syntax_item>testCase.verifyAccessed(get(behavior.Property), constraint)</syntax_item>
+    <syntax_item>behavior = nelson.mock.withAnyInputs(behavior)</syntax_item>
+    <syntax_item>behavior = nelson.mock.withExactInputs(behavior)</syntax_item>
+    <syntax_item>behavior = nelson.mock.withNargout(n, behavior)</syntax_item>
+    <syntax_item>nelson.mock.when(behavior, action)</syntax_item>
+    <syntax_item>action = nelson.mock.actions.AssignOutputs(outputs)</syntax_item>
+    <syntax_item>action = nelson.mock.actions.ThrowException(message)</syntax_item>
+    <syntax_item>action = nelson.mock.actions.Invoke(functionHandle)</syntax_item>
+    <syntax_item>action = nelson.mock.actions.DoNothing()</syntax_item>
+    <syntax_item>action = nelson.mock.actions.StoreValue()</syntax_item>
+    <syntax_item>action = nelson.mock.actions.ReturnStoredValue()</syntax_item>
+    <syntax_item>action = action.repeat(count)</syntax_item>
+    <syntax_item>action = action.then(nextAction)</syntax_item>
+    <syntax_item>constraint = nelson.mock.constraints.WasCalled(Name, Value)</syntax_item>
+    <syntax_item>constraint = nelson.mock.constraints.WasSet(Name, Value)</syntax_item>
+    <syntax_item>constraint = nelson.mock.constraints.WasAccessed(Name, Value)</syntax_item>
+    <syntax_item>constraint = nelson.mock.constraints.Occurred(Name, Value)</syntax_item>
+  </syntax>
+  <param_input>
+    <param_input_item>
+      <param_name>superclass</param_name>
+      <param_description>class name used as a superclass for the generated mock.</param_description>
+    </param_input_item>
+    <param_input_item>
+      <param_name>Name, Value</param_name>
+      <param_description>mock creation options.</param_description>
+    </param_input_item>
+    <param_input_item>
+      <param_name>behavior</param_name>
+      <param_description>behavior object returned by <b>createMock</b>.</param_description>
+    </param_input_item>
+  </param_input>
+  <param_output>
+    <param_output_item>
+      <param_name>mock</param_name>
+      <param_description>generated mock object.</param_description>
+    </param_output_item>
+    <param_output_item>
+      <param_name>behavior</param_name>
+      <param_description>generated behavior object used to configure and verify interactions.</param_description>
+    </param_output_item>
+    <param_output_item>
+      <param_name>history</param_name>
+      <param_description>array of <b>nelson.mock.InteractionHistory</b> objects.</param_description>
+    </param_output_item>
+  </param_output>
+  <description>
+    <p><b>nelson.mock</b> provides mock objects for tests. A mock records method calls, property gets,
+      and property sets. The behavior object configures expected actions and qualifications.</p>
+    <p><b>createMock</b> accepts <b>AddedMethods</b>, <b>AddedProperties</b>, <b>AddedEvents</b>,
+      <b>DefaultPropertyValues</b>, <b>MockedMethods</b>, <b>Strict</b>, and <b>ConstructorInputs</b>.</p>
+    <p><b>AddedMethods</b>, <b>AddedProperties</b>, <b>AddedEvents</b>, and <b>MockedMethods</b> are
+      string arrays or cell arrays of character vectors. <b>Strict</b> is a logical scalar.
+      <b>ConstructorInputs</b> is a cell array.</p>
+    <p>New behavior rules are matched before older rules. Exact input rules can therefore override generic
+      rules configured with <b>withAnyInputs</b>.</p>
+    <p>Method behaviors without inputs are ambiguous by default. Use <b>withExactInputs</b> for the empty
+      input signature or <b>withAnyInputs</b> for all input signatures.</p>
+    <p>Strict mocks fail on unconfigured method calls, property gets, or property sets. Non-strict mocks
+      return empty outputs for unstubbed methods and empty property values unless a default or stored value
+      exists.</p>
+    <p>Actions are <b>nelson.mock.actions.AssignOutputs</b>, <b>ThrowException</b>, <b>Invoke</b>,
+      <b>DoNothing</b>, <b>StoreValue</b>, and <b>ReturnStoredValue</b>. <b>repeat</b> and <b>then</b>
+      are action methods.</p>
+    <p>Constraints are <b>nelson.mock.constraints.WasCalled</b>, <b>WasSet</b>, <b>WasAccessed</b>,
+      and <b>Occurred</b>.</p>
+    <p><b>WasCalled</b> and <b>WasAccessed</b> support <b>WithCount</b>. <b>WasSet</b> supports
+      <b>ToValue</b> and <b>WithCount</b>. <b>Occurred</b> supports <b>RespectingOrder</b>.</p>
+    <p>The <b>verify</b>, <b>assert</b>, <b>assume</b>, and <b>fatalAssert</b> qualification families are
+      available for called, not-called, set, not-set, accessed, and not-accessed interactions.</p>
+  </description>
+  <examples>
+    <example_item>
+      <example_item_type>nelson</example_item_type>
+      <example_item_description />
+      <example_item_data><![CDATA[
+tc = nelson.mock.TestCase.forInteractiveUse();
+[mock, behavior] = tc.createMock('AddedMethods', {'findUser'}, 'AddedProperties', {'Name'});
+tc.assignOutputsWhen(nelson.mock.withAnyInputs(behavior.findUser()), 'Unknown');
+tc.assignOutputsWhen(behavior.findUser(1701), 'Jim');
+mock.findUser(1)
+mock.findUser(1701)
+mock.Name = 'Ada';
+tc.verifyCalled(behavior.findUser(1701));
+history = tc.getMockHistory(mock);
+]]></example_item_data>
+    </example_item>
+  </examples>
+  <see_also>
+    <see_also_item>
+      <link linkend="${tests_manager}nelson_unittest">nelson.unittest</link>
+    </see_also_item>
+    <see_also_item><link linkend="${mocking}nelson_mock_tutorial">Create and use mock objects</link></see_also_item>
+    <see_also_item><link linkend="${mocking}nelson.mock.TestCase">nelson.mock.TestCase</link></see_also_item>
+    <see_also_item><link linkend="${mocking}nelson.mock.InteractionHistory">nelson.mock.InteractionHistory</link></see_also_item>
+    <see_also_item><link linkend="${mocking}nelson.mock.MethodCallBehavior">nelson.mock.MethodCallBehavior</link></see_also_item>
+    <see_also_item><link linkend="${mocking}nelson.mock.PropertyBehavior">nelson.mock.PropertyBehavior</link></see_also_item>
+    <see_also_item><link linkend="${mocking}nelson.mock.actions.AssignOutputs">nelson.mock.actions.AssignOutputs</link></see_also_item>
+    <see_also_item><link linkend="${mocking}nelson.mock.actions.ThrowException">nelson.mock.actions.ThrowException</link></see_also_item>
+    <see_also_item><link linkend="${mocking}nelson.mock.constraints.WasCalled">nelson.mock.constraints.WasCalled</link></see_also_item>
+    <see_also_item><link linkend="${mocking}nelson.mock.constraints.WasSet">nelson.mock.constraints.WasSet</link></see_also_item>
+  </see_also>
+</xmldoc>
