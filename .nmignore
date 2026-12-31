@@ -16,3 +16,6 @@
 # prebuilt .nhz; buildhelp is a no-op without the XML). Anchored to help/ so
 # example data such as examples/*.xml is preserved.
 help/**/*.xml
+
+# Packages built by the CI (.github/pack.m)
+dist/

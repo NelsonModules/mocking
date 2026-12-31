@@ -9,14 +9,15 @@
 %=============================================================================
 if exist('nelson.mock.TestCase', 'class') == 0
   addpath([fileparts(mfilename('fullpathext')), '/../functions']);
+  i18nHelpers('register', 'mocking', [fileparts(mfilename('fullpathext')), '/..']);
 end
 %=============================================================================
 tc = nelson.mock.TestCase.forInteractiveUse();
 [mock, behavior] = tc.createMock('AddedMethods', {'ping'}, 'AddedProperties', {'Value'}, 'Strict', true);
 %=============================================================================
-asserts.checkerror('mock.ping()', 'Unexpected method call: ping.', 'Nelson:mock:unexpectedInteraction');
-asserts.checkerror('mock.Value', 'Unexpected property get: Value.', 'Nelson:mock:unexpectedInteraction');
-asserts.checkerror('mock.Value = 1', 'Unexpected property set: Value.', 'Nelson:mock:unexpectedInteraction');
+asserts.checkerror('mock.ping()', sprintf(_('Unexpected method call: %s.'), 'ping'), 'mocking:unexpectedInteraction');
+asserts.checkerror('mock.Value', sprintf(_('Unexpected property get: %s.'), 'Value'), 'mocking:unexpectedInteraction');
+asserts.checkerror('mock.Value = 1', sprintf(_('Unexpected property set: %s.'), 'Value'), 'mocking:unexpectedInteraction');
 %=============================================================================
 tc.assignOutputsWhen(nelson.mock.withExactInputs(behavior.ping()), 12);
 asserts.isequal(mock.ping(), 12);

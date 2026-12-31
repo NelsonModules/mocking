@@ -50,7 +50,7 @@ classdef State < handle
       rule = obj.findRule('method', name, args, requestedNargout);
       if isempty(rule)
         if obj.Strict
-          obj.fail(['Unexpected method call: ', name, '.']);
+          obj.fail(sprintf(_('Unexpected method call: %s.'), name));
         end
         varargout = obj.emptyOutputs(requestedNargout);
         return
@@ -83,7 +83,7 @@ classdef State < handle
       rule = obj.findRule('method', name, args, 0);
       if isempty(rule)
         if obj.Strict
-          obj.fail(['Unexpected method call: ', name, '.']);
+          obj.fail(sprintf(_('Unexpected method call: %s.'), name));
         end
         return
       end
@@ -110,7 +110,7 @@ classdef State < handle
           return
         end
         if obj.Strict
-          obj.fail(['Unexpected property get: ', name, '.']);
+          obj.fail(sprintf(_('Unexpected property get: %s.'), name));
         end
         value = [];
         return
@@ -131,7 +131,7 @@ classdef State < handle
       rule = obj.findRule('propertySet', name, {value}, 0);
       if isempty(rule)
         if obj.Strict
-          obj.fail(['Unexpected property set: ', name, '.']);
+          obj.fail(sprintf(_('Unexpected property set: %s.'), name));
         end
         obj.StoredValues.(name) = value;
         return
@@ -208,7 +208,10 @@ classdef State < handle
       if any(strcmp(list, name))
         return
       end
-      obj.fail(['Unknown ', kind, ': ', name, '.']);
+      if strcmp(kind, 'method')
+        obj.fail(sprintf(_('Unknown method: %s.'), name));
+      end
+      obj.fail(sprintf(_('Unknown property: %s.'), name));
     end
 
     function record = record(obj, kind, name, args, requestedNargout, value)
@@ -286,7 +289,7 @@ classdef State < handle
             varargout = obj.emptyOutputs(requestedNargout);
           end
         otherwise
-          obj.fail(['Unknown mock action: ', active.Kind, '.']);
+          obj.fail(sprintf(_('Unknown mock action: %s.'), active.Kind));
       end
     end
 
@@ -307,13 +310,13 @@ classdef State < handle
         case 'returnStoredValue'
           return
         otherwise
-          obj.fail(['Unknown mock action: ', active.Kind, '.']);
+          obj.fail(sprintf(_('Unknown mock action: %s.'), active.Kind));
       end
     end
 
     function validateSelectedActionOutputs(obj, active, requestedNargout)
       if strcmp(active.Kind, 'assignOutputs') && requestedNargout > numel(active.Outputs)
-        error('Nelson:unassignedOutputs', 'Mock action did not assign all requested output arguments.');
+        error('Nelson:unassignedOutputs', _('Mock action did not assign all requested output arguments.'));
       end
     end
 
@@ -347,7 +350,7 @@ classdef State < handle
     end
 
     function fail(obj, message)
-      error('Nelson:mock:unexpectedInteraction', message);
+      error('mocking:unexpectedInteraction', message);
     end
   end
 end

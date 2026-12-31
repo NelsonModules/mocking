@@ -56,3 +56,6 @@ Thumbs.db
 # loader.m via nmm_build_loader, compiled help via nmm_build_help.
 loader.m
 help/**/*.nhz
+
+# Packages built by the CI (.github/pack.m)
+dist/

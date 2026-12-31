@@ -41,7 +41,7 @@ classdef MethodCallBehavior
 
     function behavior = withNargout(n, behavior)
       if ~(isnumeric(n) && isscalar(n) && isreal(n) && isfinite(n) && n >= 0 && floor(n) == n)
-        error('Nelson:mock:invalidNargout', 'Expected nargout must be a nonnegative finite integer scalar.');
+        error('mocking:invalidNargout', 'Expected nargout must be a nonnegative finite integer scalar.');
       end
       behavior.ExpectedNargout = n;
     end

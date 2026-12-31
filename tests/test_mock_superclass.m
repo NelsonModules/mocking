@@ -9,6 +9,7 @@
 %=============================================================================
 if exist('nelson.mock.TestCase', 'class') == 0
   addpath([fileparts(mfilename('fullpathext')), '/../functions']);
+  i18nHelpers('register', 'mocking', [fileparts(mfilename('fullpathext')), '/..']);
 end
 %=============================================================================
 path_test = [modulepath('interpreter', 'tests'), '/classdef'];
@@ -31,6 +32,6 @@ mock.increment(10);
 tc.verifyCalled(behavior.increment(10));
 %=============================================================================
 asserts.checkerror('tc.createMock(''function_handle'')', ...
-  [_('Mock class could not be created for the requested superclass.'), ' ', _('Superclass not found: function_handle')], ...
-  'Nelson:mock:unsupportedSuperclass');
+  sprintf(i18nHelpers('template', 'mocking:unsupportedSuperclass'), _('Superclass not found: function_handle')), ...
+  'mocking:unsupportedSuperclass');
 %=============================================================================

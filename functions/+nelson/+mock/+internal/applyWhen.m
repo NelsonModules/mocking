@@ -9,10 +9,10 @@
 %=============================================================================
 function applyWhen(behavior, action)
   if ~isa(action, 'nelson.mock.internal.Action')
-    error('Nelson:mock:secondArgumentNotMockAction', 'Second argument must be a mock action.');
+    error('mocking:secondArgumentNotMockAction', 'Second argument must be a mock action.');
   end
   if isa(behavior, 'nelson.mock.MethodCallBehavior') && strcmp(behavior.Matcher, 'unspecified')
-    error('Nelson:mock:ambiguousMethodCallSpecification', 'Ambiguous method call specification. Use withExactInputs or withAnyInputs.');
+    error('mocking:ambiguousMethodCallSpecification', 'Ambiguous method call specification. Use withExactInputs or withAnyInputs.');
   end
   behavior.State.addRule(behavior, action);
 end

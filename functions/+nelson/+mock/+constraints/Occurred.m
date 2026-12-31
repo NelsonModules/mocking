@@ -15,7 +15,7 @@ classdef Occurred
   methods
     function obj = Occurred(varargin)
       if mod(numel(varargin), 2) ~= 0
-        error('Nelson:mock:invalidConstraint:constraintOptionsNameValuePairs', 'Constraint options must be name-value pairs.');
+        error('mocking:invalidConstraint:constraintOptionsNameValuePairs', 'Constraint options must be name-value pairs.');
       end
       k = 1;
       while k <= numel(varargin)
@@ -24,7 +24,7 @@ classdef Occurred
           obj.RespectingOrder = obj.logicalScalar(varargin{k + 1});
           k = k + 2;
         else
-          error('Nelson:mock:invalidConstraint', 'Unknown constraint option.');
+          error('mocking:invalidConstraint', 'Unknown constraint option.');
         end
       end
     end
@@ -33,14 +33,14 @@ classdef Occurred
   methods (Access = private)
     function name = optionName(obj, value)
       if ~(ischar(value) || (isstring(value) && isscalar(value)))
-        error('Nelson:mock:invalidConstraint:constraintOptionNamesTextScalars', 'Constraint option names must be text scalars.');
+        error('mocking:invalidConstraint:constraintOptionNamesTextScalars', 'Constraint option names must be text scalars.');
       end
       name = char(value);
     end
 
     function value = logicalScalar(obj, input)
       if ~(islogical(input) && isscalar(input))
-        error('Nelson:mock:invalidConstraint:respectingOrderALogicalScalar', 'RespectingOrder must be a logical scalar.');
+        error('mocking:invalidConstraint:respectingOrderALogicalScalar', 'RespectingOrder must be a logical scalar.');
       end
       value = input;
     end

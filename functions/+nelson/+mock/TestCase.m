@@ -31,8 +31,7 @@ classdef TestCase < handle
         try
           mock = feval(generatedClasses.mock, state, options.constructorInputs);
         catch ex
-          error('Nelson:mock:unsupportedSuperclass', ...
-            'Mock class could not be created for the requested superclass. %s', ex.message);
+          error('mocking:unsupportedSuperclass', 'Mock class could not be created for the requested superclass. %s', ex.message);
         end
       end
       behavior = feval(generatedClasses.behavior, state);
@@ -173,7 +172,7 @@ classdef TestCase < handle
         varargin(1) = [];
       end
       if mod(numel(varargin), 2) ~= 0
-        error('Nelson:mock:invalidArguments', 'Name-value arguments must be paired.');
+        error('mocking:invalidArguments', 'Name-value arguments must be paired.');
       end
       k = 1;
       while k <= numel(varargin)
@@ -218,11 +217,11 @@ classdef TestCase < handle
           options.strict = obj.logicalScalar(value, name);
         case 'constructorinputs'
           if ~iscell(value)
-            error('Nelson:mock:invalidConstructorInputs', 'ConstructorInputs must be a cell array.');
+            error('mocking:invalidConstructorInputs', 'ConstructorInputs must be a cell array.');
           end
           options.constructorInputs = value;
         otherwise
-          error('Nelson:mock:unknownOption', 'Unknown mock option.');
+          error('mocking:unknownOption', 'Unknown mock option.');
       end
     end
 
@@ -244,11 +243,11 @@ classdef TestCase < handle
       elseif iscellstr(value)
         values = value(:)';
       else
-        error('Nelson:mock:invalidNameList', '%s must be a string array or cellstr array.', optionName);
+        error('mocking:invalidNameList', '%s must be a string array or cellstr array.', optionName);
       end
       for k = 1:numel(values)
         if ~isvarname(values{k})
-          error('Nelson:mock:invalidName', 'Mock member names must be valid identifiers.');
+          error('mocking:invalidName', 'Mock member names must be valid identifiers.');
         end
       end
     end
@@ -268,12 +267,12 @@ classdef TestCase < handle
         return
       end
       if ~isstruct(value) || ~isscalar(value)
-        error('Nelson:mock:invalidDefaultPropertyValues', 'DefaultPropertyValues must be a scalar structure.');
+        error('mocking:invalidDefaultPropertyValues', 'DefaultPropertyValues must be a scalar structure.');
       end
       names = fieldnames(value);
       for k = 1:numel(names)
         if ~isvarname(names{k})
-          error('Nelson:mock:invalidDefaultPropertyName', 'Default property names must be valid identifiers.');
+          error('mocking:invalidDefaultPropertyName', 'Default property names must be valid identifiers.');
         end
       end
       defaults = value;
@@ -419,7 +418,7 @@ classdef TestCase < handle
     function writeLines(self, filename, lines)
       fid = fopen(filename, 'wt');
       if fid < 0
-        error('Nelson:mock:cannotWriteClass', 'Cannot write generated mock class.');
+        error('mocking:cannotWriteClass', 'Cannot write generated mock class.');
       end
       for k = 1:numel(lines)
         fprintf(fid, '%s\n', lines{k});
@@ -429,7 +428,7 @@ classdef TestCase < handle
 
     function state = stateFromMock(self, mock)
       if ~ismethod(mock, 'mockState')
-        error('Nelson:mock:invalidMock', 'Input must be a mock object.');
+        error('mocking:invalidMock', 'Input must be a mock object.');
       end
       state = mock.mockState();
     end
@@ -458,7 +457,7 @@ classdef TestCase < handle
         passed = ~passed;
       end
       if ~passed
-        error('Nelson:mock:qualificationFailed', obj.qualificationMessage(expected, behavior, count, label));
+        error('mocking:qualificationFailed', obj.qualificationMessage(expected, behavior, count, label));
       end
     end
 
@@ -475,10 +474,25 @@ classdef TestCase < handle
 
     function msg = qualificationMessage(self, expected, behavior, count, label)
       if expected
-        msg = ['Expected ', behavior.Name, ' to be ', label, '. Observed count: ', int2str(count), '.'];
+        switch label
+          case 'called'
+            template = _('Expected %s to be called. Observed count: %d.');
+          case 'set'
+            template = _('Expected %s to be set. Observed count: %d.');
+          otherwise
+            template = _('Expected %s to be accessed. Observed count: %d.');
+        end
       else
-        msg = ['Expected ', behavior.Name, ' not to be ', label, '. Observed count: ', int2str(count), '.'];
+        switch label
+          case 'called'
+            template = _('Expected %s not to be called. Observed count: %d.');
+          case 'set'
+            template = _('Expected %s not to be set. Observed count: %d.');
+          otherwise
+            template = _('Expected %s not to be accessed. Observed count: %d.');
+        end
       end
+      msg = sprintf(template, behavior.Name, count);
     end
 
     function validateBehaviorArray(obj, behaviors)
@@ -494,7 +508,7 @@ classdef TestCase < handle
 
     function validateBehavior(self, behavior)
       if isa(behavior, 'nelson.mock.MethodCallBehavior') && strcmp(behavior.Matcher, 'unspecified')
-        error('Nelson:mock:ambiguousMethodCallSpecification', 'Ambiguous method call specification. Use withExactInputs or withAnyInputs.');
+        error('mocking:ambiguousMethodCallSpecification', 'Ambiguous method call specification. Use withExactInputs or withAnyInputs.');
       end
     end
   end

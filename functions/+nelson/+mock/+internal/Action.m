@@ -11,7 +11,7 @@ classdef Action < handle
   properties
     Kind = 'doNothing'
     Outputs = {}
-    Identifier = 'Nelson:mock:action'
+    Identifier = 'mocking:action'
     Message = ''
     FunctionHandle = []
     RepeatCount = 1
@@ -42,23 +42,21 @@ classdef Action < handle
     function obj = repeat(obj, count)
       if ~(isnumeric(count) && isscalar(count) && isreal(count) ...
           && ((isfinite(count) && count > 0 && floor(count) == count) || count == Inf))
-        error('Nelson:mock:invalidRepeatCount', 'Repeat count must be a positive numeric scalar or Inf.');
+        error('mocking:invalidRepeatCount', 'Repeat count must be a positive numeric scalar or Inf.');
       end
       obj.RepeatCount = count;
     end
 
     function obj = then(obj, nextAction)
       if ~isa(nextAction, 'nelson.mock.internal.Action')
-        error('Nelson:mock:invalidAction', 'Next action must be a mock action.');
+        error('mocking:invalidAction', 'Next action must be a mock action.');
       end
       obj.NextAction = nextAction;
     end
 
     function throw(obj)
-      if isempty(obj.Identifier)
-        error(obj.Message);
-      end
-      error(obj.Identifier, obj.Message);
+      % A structure keeps the message verbatim (no format processing).
+      error(struct('identifier', obj.Identifier, 'message', obj.Message));
     end
   end
 end

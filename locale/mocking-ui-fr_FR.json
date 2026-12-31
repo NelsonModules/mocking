@@ -1,0 +1,16 @@
+{
+  "Expected %s not to be accessed. Observed count: %d.": "%s n'aurait pas dû être lu. Nombre observé : %d.",
+  "Expected %s not to be called. Observed count: %d.": "%s n'aurait pas dû être appelé. Nombre observé : %d.",
+  "Expected %s not to be set. Observed count: %d.": "%s n'aurait pas dû être modifié. Nombre observé : %d.",
+  "Expected %s to be accessed. Observed count: %d.": "%s aurait dû être lu. Nombre observé : %d.",
+  "Expected %s to be called. Observed count: %d.": "%s aurait dû être appelé. Nombre observé : %d.",
+  "Expected %s to be set. Observed count: %d.": "%s aurait dû être modifié. Nombre observé : %d.",
+  "Mock action did not assign all requested output arguments.": "L'action de simulation n'a pas affecté tous les arguments de sortie demandés.",
+  "Mock action threw an exception.": "L'action de simulation a levé une exception.",
+  "Unexpected method call: %s.": "Appel de méthode inattendu : %s.",
+  "Unexpected property get: %s.": "Lecture de propriété inattendue : %s.",
+  "Unexpected property set: %s.": "Écriture de propriété inattendue : %s.",
+  "Unknown method: %s.": "Méthode inconnue : %s.",
+  "Unknown mock action: %s.": "Action de simulation inconnue : %s.",
+  "Unknown property: %s.": "Propriété inconnue : %s."
+}

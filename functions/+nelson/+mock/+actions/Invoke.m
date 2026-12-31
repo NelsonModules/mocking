@@ -12,7 +12,7 @@ classdef Invoke < nelson.mock.internal.Action
     function obj = Invoke(fh)
       obj@nelson.mock.internal.Action('invoke');
       if nargin ~= 1 || ~isa(fh, 'function_handle')
-        error('Nelson:mock:invalidFunctionHandle', 'Action requires a function handle.');
+        error('mocking:invalidFunctionHandle', 'Action requires a function handle.');
       end
       obj.FunctionHandle = fh;
     end

@@ -34,7 +34,7 @@ manager (`nmm`).
 With a package file:
 
 ```matlab
-nmm('install', 'mocking-1.0.0.nmz');
+nmm('install', 'mocking-all-1.1.0.nmz');
 nmm('load', 'mocking');
 ```
 

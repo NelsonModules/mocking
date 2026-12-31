@@ -107,9 +107,6 @@ history = tc.getMockHistory(mock);
     </example_item>
   </examples>
   <see_also>
-    <see_also_item>
-      <link linkend="${tests_manager}nelson_unittest">nelson.unittest</link>
-    </see_also_item>
     <see_also_item><link linkend="${mocking}nelson_mock_tutorial">Create and use mock objects</link></see_also_item>
     <see_also_item><link linkend="${mocking}nelson.mock.TestCase">nelson.mock.TestCase</link></see_also_item>
     <see_also_item><link linkend="${mocking}nelson.mock.InteractionHistory">nelson.mock.InteractionHistory</link></see_also_item>

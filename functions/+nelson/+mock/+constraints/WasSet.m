@@ -37,7 +37,7 @@ classdef WasSet
   methods (Access = private)
     function obj = parse(obj, varargin)
       if mod(numel(varargin), 2) ~= 0
-        error('Nelson:mock:invalidConstraint:constraintOptionsNameValuePairs', 'Constraint options must be name-value pairs.');
+        error('mocking:invalidConstraint:constraintOptionsNameValuePairs', 'Constraint options must be name-value pairs.');
       end
       k = 1;
       while k <= numel(varargin)
@@ -50,14 +50,14 @@ classdef WasSet
           obj.WithCount = obj.countValue(varargin{k + 1});
           k = k + 2;
         else
-          error('Nelson:mock:invalidConstraint', 'Unknown constraint option.');
+          error('mocking:invalidConstraint', 'Unknown constraint option.');
         end
       end
     end
 
     function name = optionName(obj, value)
       if ~(ischar(value) || (isstring(value) && isscalar(value)))
-        error('Nelson:mock:invalidConstraint:constraintOptionNamesTextScalars', 'Constraint option names must be text scalars.');
+        error('mocking:invalidConstraint:constraintOptionNamesTextScalars', 'Constraint option names must be text scalars.');
       end
       name = char(value);
     end
@@ -65,7 +65,7 @@ classdef WasSet
     function count = countValue(obj, value)
       if ~(isnumeric(value) && isscalar(value) && isreal(value) && isfinite(value) && value >= 0 ...
           && floor(value) == value)
-        error('Nelson:mock:invalidConstraint:withCountANonnegativeFiniteIntegerScalar', 'WithCount must be a nonnegative finite integer scalar.');
+        error('mocking:invalidConstraint:withCountANonnegativeFiniteIntegerScalar', 'WithCount must be a nonnegative finite integer scalar.');
       end
       count = value;
     end

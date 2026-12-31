@@ -9,6 +9,7 @@
 %=============================================================================
 if exist('nelson.mock.TestCase', 'class') == 0
   addpath([fileparts(mfilename('fullpathext')), '/../functions']);
+  i18nHelpers('register', 'mocking', [fileparts(mfilename('fullpathext')), '/..']);
 end
 %=============================================================================
 tc = nelson.mock.TestCase.forInteractiveUse();
@@ -53,8 +54,8 @@ tc.assertNotAccessed(get(behavior.Value), nelson.mock.constraints.WasAccessed('W
 tc.assumeNotAccessed(get(behavior.Value), nelson.mock.constraints.WasAccessed('WithCount', 2));
 tc.fatalAssertNotAccessed(get(behavior.Value), nelson.mock.constraints.WasAccessed('WithCount', 2));
 asserts.checkerror('tc.verifyCalled(behavior.ping(2))', ...
-  _('Expected ping to be called. Observed count: 0.'), ...
-  'Nelson:mock:qualificationFailed');
+  sprintf(_('Expected %s to be called. Observed count: %d.'), 'ping', 0), ...
+  'mocking:qualificationFailed');
 %=============================================================================
 tc.clearMockHistory(mock);
 asserts.isequal(length(tc.getMockHistory(mock)), 0);

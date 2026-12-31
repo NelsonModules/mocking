@@ -9,6 +9,7 @@
 %=============================================================================
 if exist('nelson.mock.TestCase', 'class') == 0
   addpath([fileparts(mfilename('fullpathext')), '/../functions']);
+  i18nHelpers('register', 'mocking', [fileparts(mfilename('fullpathext')), '/..']);
 end
 %=============================================================================
 asserts.istrue(exist('nelson.mock.TestCase', 'class') > 0);
@@ -53,8 +54,8 @@ asserts.isequal(class(set(propertyBehavior)), 'nelson.mock.PropertySetBehavior')
 tc.assignOutputsWhen(withExactInputs(behavior.value()), 11);
 asserts.isequal(mock.value(), 11);
 asserts.checkerror('tc.assignOutputsWhen(behavior.nextValue(), 12)', ...
-  _('Ambiguous method call specification. Use withExactInputs or withAnyInputs.'), ...
-  'Nelson:mock:ambiguousMethodCallSpecification');
+  i18nHelpers('template', 'mocking:ambiguousMethodCallSpecification'), ...
+  'mocking:ambiguousMethodCallSpecification');
 %=============================================================================
 action = nelson.mock.actions.AssignOutputs(1).repeat(2).then(nelson.mock.actions.AssignOutputs(2));
 when(withExactInputs(behavior.nextValue()), action);
